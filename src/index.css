@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #0F1115;
+  --color-banner: #161411;
+  --color-banner-border: #302C24;
+  --color-surface: #14171E;
+  --color-surface-border: #262B36;
+  --color-row-even: #111318;
+  --color-row-odd: #181B22;
+  --color-row-hover: #1F2430;
+  --color-row-divider: #22262E;
+  --color-gold: #F5B82E;
+  --color-gold-rule: #EAB308;
+  --color-gold-bright: #FACC15;
+  --color-anchor-bg: #3A2D12;
+  --color-anchor-border: #DAA520;
+  --color-inactive-even: #28171D;
+  --color-inactive-odd: #301C23;
+  --color-inactive-divider: #462831;
+  --color-inactive-stripe: #AF4854;
+  --color-vet-even: #231D12;
+  --color-vet-odd: #2A2316;
+  --color-vet-divider: #403623;
+  --color-br-green: #22C55E;
+}
+
+@layer base {
+  html {
+    background-color: #0F1115;
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #0F1115;
+    background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 184, 46, 0.055), transparent 65%);
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5B82E;
+    outline-offset: 2px;
+  }
+}
+
+/* Textura diagonal tática extraída dos cabeçalhos de ranking_renderer.py */
+.coh-banner {
+  background-color: #161411;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    rgba(245, 184, 46, 0.032) 0px,
+    rgba(245, 184, 46, 0.032) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+  border-bottom: 1px solid #302C24;
+}
+
+.coh-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.coh-gold-rule {
+  border-bottom: 2px solid #EAB308;
+}
+
+.coh-panel {
+  background-color: #111318;
+  border: 1px solid #262B36;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.coh-card {
+  background-color: #14171E;
+  border: 1px solid #262B36;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0%, transparent 100%);
+}
+
+.coh-row-even {
+  background-color: #111318;
+  border-bottom: 1px solid #22262E;
+}
+.coh-row-odd {
+  background-color: #181B22;
+  border-bottom: 1px solid #22262E;
+}
+.coh-row-even:hover,
+.coh-row-odd:hover {
+  background-color: #1F2430;
+}
+
+.coh-inact-even {
+  background-color: #28171D;
+  border-bottom: 1px solid #462831;
+  box-shadow: inset 4px 0 0 #AF4854;
+}
+.coh-inact-odd {
+  background-color: #301C23;
+  border-bottom: 1px solid #462831;
+  box-shadow: inset 4px 0 0 #AF4854;
+}
+.coh-inact-even:hover,
+.coh-inact-odd:hover {
+  background-color: #3A222A;
+}
+
+.coh-vet-even {
+  background-color: #231D12;
+  border-bottom: 1px solid #403623;
+  box-shadow: inset 4px 0 0 #F5B82E;
+}
+.coh-vet-odd {
+  background-color: #2A2316;
+  border-bottom: 1px solid #403623;
+  box-shadow: inset 4px 0 0 #F5B82E;
+}
+.coh-vet-even:hover,
+.coh-vet-odd:hover {
+  background-color: #332B1B;
+}
+
+.coh-row-pinned {
+  box-shadow: inset 3px 0 0 #FACC15;
+  background-image: linear-gradient(90deg, rgba(245, 184, 46, 0.09) 0%, transparent 45%);
+}
+
+.coh-anchor {
+  background-color: #3A2D12;
+  border: 1px solid rgba(218, 165, 32, 0.85);
+  color: #FACC15;
+}
+
+.coh-anchor-inact {
+  background-color: #422A22;
+  border: 1px solid rgba(186, 136, 68, 0.75);
+  color: #E8C680;
+}
+
+.coh-pill-axis {
+  background-color: #561C20;
+  border: 1px solid #C44C54;
+  color: #FECACA;
+}
+
+.coh-pill-allies {
+  background-color: #18365C;
+  border: 1px solid #4C92E8;
+  color: #BFDBFE;
+}
+
+/* Scrollbar sutil em tabelas largas */
+.coh-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.coh-scroll::-webkit-scrollbar-track {
+  background: #0F1115;
+}
+.coh-scroll::-webkit-scrollbar-thumb {
+  background: #2C3240;
+  border-radius: 9999px;
+}
+.coh-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F4758;
+}
+
+/* Safe area para PWA mobile (notch / home indicator) */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes cohSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.75;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cohSlideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: cohSlideInRight 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-sheet-in {
+  animation: cohSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
